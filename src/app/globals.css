@@ -605,6 +605,15 @@ html.has-cursor [data-cursor] {
   max-width: none;
   border: 0;
 }
+@media (max-width: 768px) and (orientation: portrait) {
+  .hero__youtube iframe {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    height: 56.25vw;
+  }
+}
 .hero__phone-video { display: none; }
 .hero__poster { display: none; }
 /* Visible straight away: the poster (first frame of the film) shows until playback starts. */
