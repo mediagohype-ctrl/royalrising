@@ -1,50 +1,31 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+
+const VIDEO_ID = "xehSqxMv8fk";
 
 export default function HeroBannerVideo({ started }: { started: boolean }) {
-  const video = useRef<HTMLVideoElement>(null);
-  const [enabled, setEnabled] = useState(false);
-  const [playing, setPlaying] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(true);
 
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 561px)");
-    const update = () => { setEnabled(media.matches); setPlaying(false); };
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(media.matches);
     update();
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
   }, []);
 
-  useEffect(() => {
-    const element = video.current;
-    if (!element || !enabled || !started) return;
-    let visible = true;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => {
-      element.controls = reduced.matches;
-      if (!visible || document.hidden || reduced.matches) element.pause();
-      else void element.play().catch(() => { element.controls = true; });
-    };
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      sync();
-    });
-    observer.observe(element);
-    document.addEventListener("visibilitychange", sync);
-    reduced.addEventListener("change", sync);
-    sync();
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", sync);
-      reduced.removeEventListener("change", sync);
-      element.pause();
-    };
-  }, [enabled, started]);
-
-  if (!enabled) return null;
-  return <video ref={video} src="/rr20.mp4" poster="/images/rr20-poster.webp"
-    className={`hero__banner-video${playing ? " is-playing" : ""}`}
-    muted loop playsInline preload="auto" aria-label="Royal Rising banner video"
-    onLoadedData={() => setPlaying(true)}
-    onPlaying={() => setPlaying(true)} onError={() => setPlaying(false)} />;
+  return (
+    <div className="hero__youtube" aria-hidden="true">
+      {started && !reducedMotion && (
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${VIDEO_ID}&controls=0&playsinline=1&rel=0&disablekb=1&iv_load_policy=3`}
+          title="Royal Rising architecture and interiors film"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          referrerPolicy="strict-origin-when-cross-origin"
+          tabIndex={-1}
+        />
+      )}
+    </div>
+  );
 }
