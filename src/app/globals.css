@@ -587,27 +587,31 @@ html.has-cursor [data-cursor] {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  container-type: size;
-  background: #1d1a16 url("https://i.ytimg.com/vi/xehSqxMv8fk/maxresdefault.jpg") center / cover no-repeat;
+  background: #1d1a16;
   pointer-events: none;
 }
 .hero__youtube iframe {
-  opacity: 1;
-  pointer-events: none;
   position: absolute;
   top: 50%;
   left: 50%;
-  width: max(100cqw, 177.78cqh);
-  height: max(100cqh, 56.25cqw);
   transform: translate(-50%, -50%);
+  display: block;
+  opacity: 1;
+  pointer-events: none;
+  width: max(100vw, 177.7778vh);
+  height: max(100vh, 56.25vw);
+  width: max(100vw, 177.7778svh);
+  height: max(100svh, 56.25vw);
+  max-width: none;
   border: 0;
 }
 .hero__phone-video { display: none; }
+.hero__poster { display: none; }
 /* Visible straight away: the poster (first frame of the film) shows until playback starts. */
 .hero__banner-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; opacity: 1; transition: opacity .8s ease; pointer-events: none; background: #1d1a16; }
 .hero__banner-video.is-playing { opacity: 1; }
 .hero:has(.hero__banner-video.is-playing) .hero__ui { display: none; }
-@media (max-width: 560px) {
+@media (max-width: 768px) {
   .hero__phone-video { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
   .hero__phone-video { z-index: 1; }
   .hero__phone-video.is-playing { opacity: 1; }

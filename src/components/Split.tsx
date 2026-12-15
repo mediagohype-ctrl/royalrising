@@ -154,7 +154,7 @@ export default function Split({ id, title, quote, label, sub, text, image, rever
       <div className="split__media">
         <div className="split__img">
           {/* Story and approach panels open to the full screen width on desktop, so request a full-width image. */}
-          <Img k={image} sizes={id === "story" || id === "approach" ? "100vw" : "(max-width: 960px) 100vw, 50vw"} priority={id === "story"} />
+          <Img k={image} sizes={id === "story" || id === "approach" ? "100vw" : "(max-width: 960px) 100vw, 50vw"} />
         </div>
       </div>
       <div className="split__text">

@@ -13,7 +13,7 @@ export default function Preloader() {
   useGSAP(
     () => {
       // Session storage survives reloads; keep the overlay hidden while checking.
-      if (hasSeenPreloader() || prefersReducedMotion()) {
+      if (hasSeenPreloader() || prefersReducedMotion() || window.matchMedia("(max-width: 760px)").matches) {
         const navLogo = document.querySelector<HTMLElement>(".nav__logo");
         if (navLogo) navLogo.style.opacity = "1";
         markReady();
@@ -32,7 +32,12 @@ export default function Preloader() {
       let cancelled = false;
       // Measure the wordmark only after the display font is ready.
       const tl = gsap.timeline({ paused: true });
+      // Slow font downloads must not hold the page behind the loading screen.
+      const fontTimeout = window.setTimeout(() => {
+        if (!cancelled) tl.play();
+      }, 500);
       void document.fonts.ready.then(() => {
+        window.clearTimeout(fontTimeout);
         if (!cancelled) tl.play();
       });
 
@@ -138,6 +143,7 @@ export default function Preloader() {
 
       return () => {
         cancelled = true;
+        window.clearTimeout(fontTimeout);
         tl.kill();
         flightTl?.kill();
         root.current?.classList.remove("is-flying");

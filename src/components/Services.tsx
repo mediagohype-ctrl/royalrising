@@ -123,7 +123,7 @@ export default function Services() {
               <article key={s.title} className="svc__slide">
                 <div className="svc__img">
                   <picture className="full__fg">
-                    <img className="svc__art" {...getImageProps({ src: img(s.k).src, width: img(s.k).width, height: img(s.k).height, sizes: "100vw", quality: 90, alt: alts[s.k] ?? s.title }).props} loading="eager" decoding="async" />
+                    <img className="svc__art" {...getImageProps({ src: img(s.k).src, width: img(s.k).width, height: img(s.k).height, sizes: "100vw", quality: 75, alt: alts[s.k] ?? s.title }).props} loading="lazy" decoding="async" />
                   </picture>
                   <ImageWatermark />
                 </div>

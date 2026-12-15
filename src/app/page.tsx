@@ -3,6 +3,7 @@ import Preloader from "@/components/Preloader";
 import Cursor from "@/components/Cursor";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
+import { preconnect } from "react-dom";
 import Split from "@/components/Split";
 import Services from "@/components/Services";
 import QuoteBand from "@/components/QuoteBand";
@@ -16,6 +17,8 @@ import ContactDrawer from "@/components/ContactDrawer";
 import Lightbox from "@/components/Lightbox";
 
 export default function Home() {
+  preconnect("https://www.youtube-nocookie.com");
+  preconnect("https://i.ytimg.com");
   return (
     <>
       <SmoothScroll />

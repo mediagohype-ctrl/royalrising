@@ -13,7 +13,7 @@ type Props = {
 };
 
 /** Fills its (positioned) parent. */
-export default function Img({ k, sizes = "100vw", priority, className, alt, quality = 90, watermark = true }: Props) {
+export default function Img({ k, sizes = "100vw", priority, className, alt, quality = 75, watermark = true }: Props) {
   return (
     <><Image
       src={img(k).src}
