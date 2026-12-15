@@ -2512,10 +2512,9 @@ body { font-weight: 400; }
 .nav:not(.is-solid):not(.is-story):not(.is-open) .nav__logo-sub { color: inherit; }
 .hero {
   margin-top: 0;
-  height: 100vh;
-  height: 100svh;
+  height: auto;
   min-height: 0;
-  aspect-ratio: auto;
+  aspect-ratio: 16 / 9;
 }
 .hero .full__fg img.contain, .story-stack .split__img img { object-fit: cover; object-position: center 60%; }
 .hero__name { font-size: clamp(1.8rem, 3.5vw, 3.5rem); }
