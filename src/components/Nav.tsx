@@ -60,6 +60,7 @@ export default function Nav({ overBanner = false }: { overBanner?: boolean }) {
       h.classList.toggle("is-solid", solidByDefault || !hero || hero.getBoundingClientRect().bottom <= h.offsetHeight);
     };
     updateSurface();
+    header.current!.classList.toggle("is-top", window.scrollY <= 0);
     ScrollTrigger.create({
       start: 0,
       end: "max",
@@ -80,6 +81,7 @@ export default function Nav({ overBanner = false }: { overBanner?: boolean }) {
         const showcase = document.querySelector(".video-showcase")?.getBoundingClientRect();
         const overShowcase = !!showcase && showcase.top <= 1 && showcase.bottom > window.innerHeight * 0.5;
         h.classList.toggle("is-hidden", overShowcase || (self.direction === 1 && y > 24));
+        h.classList.toggle("is-top", y <= 0);
       },
     });
   }, { dependencies: [overBanner, solidByDefault, pathname], revertOnUpdate: true });

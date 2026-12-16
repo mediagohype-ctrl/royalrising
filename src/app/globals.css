@@ -356,6 +356,9 @@ html.has-cursor [data-cursor] {
   color: var(--text);
   box-shadow: 0 1px 0 var(--line);
 }
+.nav.is-solid.is-top {
+  box-shadow: none;
+}
 .nav.is-solid::before,
 .nav.is-story::before,
 .nav.is-open::before {
@@ -606,8 +609,10 @@ html.has-cursor [data-cursor] {
   border: 0;
 }
 @media (max-width: 768px) and (orientation: portrait) {
-  .hero {
-    padding-top: var(--nav-height, 72px);
+  .hero__media,
+  .hero__banner-video,
+  .hero__youtube {
+    top: 0;
   }
   .hero__youtube iframe {
     top: 0;
