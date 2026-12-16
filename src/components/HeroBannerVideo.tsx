@@ -7,11 +7,8 @@ export default function HeroBannerVideo() {
   const [load, setLoad] = useState(false);
 
   useEffect(() => {
-    const id = requestIdleCallback?.(() => setLoad(true)) ?? setTimeout(() => setLoad(true), 1500);
-    return () => {
-      if (typeof id === "number" && "cancelIdleCallback" in window) cancelIdleCallback(id);
-      else clearTimeout(id);
-    };
+    const timer = setTimeout(() => setLoad(true), 100);
+    return () => clearTimeout(timer);
   }, []);
 
   return (
