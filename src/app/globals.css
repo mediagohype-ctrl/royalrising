@@ -1792,6 +1792,17 @@ html.has-cursor [data-cursor] {
   .nav__burger {
     display: flex;
   }
+  .nav:not(.is-solid):not(.is-open) {
+    background: transparent;
+    box-shadow: none;
+  }
+  .nav:not(.is-solid):not(.is-open)::before {
+    opacity: 0;
+  }
+  .nav:not(.is-solid):not(.is-open) .nav__logo {
+    opacity: 0;
+    pointer-events: none;
+  }
 
   .split,
   .split--rev {
