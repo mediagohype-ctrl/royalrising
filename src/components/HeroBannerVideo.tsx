@@ -18,6 +18,8 @@ type YouTubeAPI = {
     events: {
       onReady(event: { target: Player }): void;
       onStateChange(event: { data: number; target: Player }): void;
+      onAutoplayBlocked(): void;
+      onError(): void;
     };
   }) => Player;
 };
@@ -37,15 +39,42 @@ export default function HeroBannerVideo() {
     let player: Player | undefined;
     let ready = false;
     let restarting = false;
+    let seeking = false;
+    let playingSince = 0;
+    let lastResumeAttempt = 0;
     let seekTimer: ReturnType<typeof setTimeout> | undefined;
+    const hide = () => {
+      playingSince = 0;
+      setVisible(false);
+    };
+    const resume = () => {
+      if (!ready || !player || document.hidden) return;
+      lastResumeAttempt = Date.now();
+      player.mute();
+      player.playVideo();
+    };
+    const restore = () => {
+      hide();
+      resume();
+    };
+    const retryOnInteraction = () => {
+      if (player && ready && player.getPlayerState() !== 1) resume();
+    };
+    document.addEventListener("visibilitychange", restore);
+    window.addEventListener("pageshow", restore);
+    window.addEventListener("focus", restore);
+    // Some mobile browsers require a fresh gesture after suspending a tab.
+    document.addEventListener("pointerdown", retryOnInteraction, { passive: true });
+    document.addEventListener("keydown", retryOnInteraction);
     const restart = () => {
       if (restarting || !player) return;
       restarting = true;
-      setVisible(false);
-      // Let the poster fade in before seeking, covering the end screen/buffering.
+      hide();
+      // Keep the poster visible while seeking, covering the end screen/buffering.
       seekTimer = setTimeout(() => {
+        seeking = true;
         player?.seekTo(0, true);
-        player?.playVideo();
+        resume();
       }, 600);
     };
     const timer = setInterval(() => {
@@ -55,32 +84,52 @@ export default function HeroBannerVideo() {
           events: {
             onReady: ({ target }) => {
               ready = true;
-              target.mute();
-              target.playVideo();
+              if (!document.hidden) {
+                target.mute();
+                target.playVideo();
+              }
             },
             onStateChange: ({ data }) => {
+              if (data !== 1) hide();
               if (data === 0) restart();
+              if (data === 2 && !document.hidden) resume();
             },
+            onAutoplayBlocked: hide,
+            onError: hide,
           },
         });
       }
       if (!ready || !player) return;
+      if (document.hidden) return;
       const time = player.getCurrentTime();
       const duration = player.getDuration();
+      const state = player.getPlayerState();
+      if (state !== 1) {
+        hide();
+        // Retry paused/unstarted playback without interrupting active buffering.
+        if ((state === -1 || state === 2 || state === 5) && Date.now() - lastResumeAttempt > 1500) resume();
+      }
       if (restarting) {
-        if (time < 2 && player.getPlayerState() === 1) {
+        if (seeking && time < 2 && state === 1) {
           restarting = false;
-          setVisible(true);
+          seeking = false;
         }
       } else if (duration > 3 && time >= duration - 1.2) {
         restart();
-      } else if (player.getPlayerState() === 1) {
-        setVisible(true);
+      } else if (state === 1) {
+        // Allow resume overlays to clear before fading the film back in.
+        if (!playingSince) playingSince = Date.now();
+        if (Date.now() - playingSince >= 800) setVisible(true);
       }
     }, 100);
     return () => {
       clearInterval(timer);
       clearTimeout(seekTimer);
+      document.removeEventListener("visibilitychange", restore);
+      window.removeEventListener("pageshow", restore);
+      window.removeEventListener("focus", restore);
+      document.removeEventListener("pointerdown", retryOnInteraction);
+      document.removeEventListener("keydown", retryOnInteraction);
       player?.destroy();
     };
   }, [load]);
@@ -91,7 +140,7 @@ export default function HeroBannerVideo() {
       {load && (
         <iframe
           ref={iframe}
-          style={{ opacity: visible ? 1 : 0 }}
+          style={{ opacity: visible ? 1 : 0, transitionDuration: visible ? ".6s" : "0s" }}
           width="1920"
           height="1080"
           loading="eager"
