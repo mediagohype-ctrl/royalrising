@@ -31,6 +31,8 @@ export const contact = {
   websiteUrl: "https://www.royalrising.in",
   instagram: "https://www.instagram.com/royal.rising/",
   facebook: "https://www.facebook.com/RoyalRising",
+  youtube: "https://www.youtube.com/@royalrisingofficial",
+  whatsapp: "919990811717",
   instagramHandle: "@royal.rising",
 };
 
@@ -51,11 +53,11 @@ export const heroSlides: { k: ImgKey; name: string }[] = [
 ];
 
 /** Home page services slider. `slug` links each slide to its /services/{slug} page. */
-export const services: { k: ImgKey; slug: string; title: string; text: string }[] = [
-  { k: "hd-hm-garden-dusk", slug: "architecture", title: "Architecture", text: "Residences planned around the site, its light and its views." },
-  { k: "project-home-cinema", slug: "interior-design", title: "Interior Design", text: "Layouts, materials and lighting resolved room by room." },
-  { k: "hd-v145-cutaway", slug: "master-planning", title: "Master Planning", text: "Buildings, gardens and arrival arranged as one estate." },
-  { k: "hd-or-day", slug: "construction", title: "Construction", text: "Delivery coordinated from working drawings to the last fitting." },
+export const services: { k: ImgKey; slug: string; title: string; text: string; mobileSrc?: string }[] = [
+  { k: "hd-hm-garden-dusk", slug: "architecture", title: "Architecture", text: "Residences planned around the site, its light and its views.", mobileSrc: "/images/services-mobile/architecture.png" },
+  { k: "project-home-cinema", slug: "interior-design", title: "Interior Design", text: "Layouts, materials and lighting resolved room by room.", mobileSrc: "/images/services-mobile/interior-design.png" },
+  { k: "hd-v145-cutaway", slug: "master-planning", title: "Master Planning", text: "Buildings, gardens and arrival arranged as one estate.", mobileSrc: "/images/services-mobile/master-planning.png" },
+  { k: "hd-or-day", slug: "construction", title: "Construction", text: "Delivery coordinated from working drawings to the last fitting.", mobileSrc: "/images/services-mobile/construction.png" },
 ];
 
 export type Tile = { k: ImgKey; title: string };

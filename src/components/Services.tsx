@@ -123,6 +123,7 @@ export default function Services() {
               <article key={s.title} className="svc__slide">
                 <div className="svc__img">
                   <picture className="full__fg">
+                    {s.mobileSrc && <source media="(max-width: 560px)" srcSet={s.mobileSrc} />}
                     <img className="svc__art" {...getImageProps({ src: img(s.k).src, width: img(s.k).width, height: img(s.k).height, sizes: "100vw", quality: 75, alt: alts[s.k] ?? s.title }).props} loading="lazy" decoding="async" />
                   </picture>
                   <ImageWatermark />

@@ -1939,6 +1939,10 @@ html.has-cursor [data-cursor] {
   .svc__img {
     inset: 0;
   }
+  .svc__art {
+    object-fit: cover;
+    object-position: center;
+  }
   .svc__img img[data-nimg="fill"].contain {
     object-fit: cover;
     object-position: center;
@@ -2638,6 +2642,28 @@ body { font-weight: 400; }
 .ft__legal a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 760px) {
   .ft__legal { justify-content: center; }
+}
+
+/* Sticky WhatsApp button */
+.whatsapp-btn {
+  position: fixed;
+  bottom: 28px;
+  left: 28px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.whatsapp-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
 
 /* Studio pages: the homepage's image-led identity, with readable editorial content. */

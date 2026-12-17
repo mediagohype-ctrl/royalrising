@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { preload } from "react-dom";
 import "./globals.css";
 import { contact } from "@/lib/data";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 const organization = {
   "@context": "https://schema.org",
@@ -11,7 +12,7 @@ const organization = {
   url: contact.websiteUrl,
   email: contact.email,
   logo: `${contact.websiteUrl}/icon.png`,
-  sameAs: [contact.instagram, contact.facebook],
+  sameAs: [contact.instagram, contact.facebook, contact.youtube],
 };
 
 // Editorial serif headings paired with a quiet, readable sans.
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body suppressHydrationWarning>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
         {children}
+        <WhatsAppButton />
       </body>
     </html>
   );
