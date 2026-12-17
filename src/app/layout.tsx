@@ -38,9 +38,26 @@ export const metadata: Metadata = {
   description:
     "Royal Rising is an architecture, interior design and construction studio for private residences, estates and luxury interiors.",
   openGraph: {
+    type: "website",
+    siteName: "Royal Rising",
     title: "Royal Rising",
     description: "Architecture · Interior · Construction",
-    images: ["/images/hd/hm-garden-dusk.jpg"],
+    images: [{
+      url: "/images/hd/tp-front-day.jpg",
+      width: 2618,
+      height: 1760,
+      type: "image/jpeg",
+      alt: "Royal Rising twin palace with waterfalls, landscaped gardens and mandir",
+    }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Royal Rising",
+    description: "Architecture · Interior · Construction",
+    images: [{
+      url: "/images/hd/tp-front-day.jpg",
+      alt: "Royal Rising twin palace with waterfalls, landscaped gardens and mandir",
+    }],
   },
 };
 
