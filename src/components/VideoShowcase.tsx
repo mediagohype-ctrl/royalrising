@@ -67,17 +67,20 @@ export default function VideoShowcase() {
       if (!visible.has(video) || document.hidden || reduced.matches) video.pause();
       else void video.play().catch(() => { video.controls = true; });
     });
-    // Start fetching the films a screen before the section arrives, so the cards
-    // are not empty while they animate in. The section is observed (not each
-    // video) because the cards start off-screen and invisible during the pin.
-    const loader = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
+    // Begin fetching the films as soon as the browser is idle so they are
+    // buffered by the time the user scrolls to this section.
+    const startLoading = () => {
       videos.forEach((video) => {
         if (!video.hasAttribute("src")) { video.preload = "auto"; video.src = video.dataset.src!; }
       });
-      loader.disconnect();
-    }, { rootMargin: "100% 0px" });
-    loader.observe(root.current!);
+    };
+    const idleId = "requestIdleCallback" in window
+      ? (window as any).requestIdleCallback(startLoading, { timeout: 3000 })
+      : setTimeout(startLoading, 1500);
+    const cancelIdle = () => {
+      if ("cancelIdleCallback" in window) (window as any).cancelIdleCallback(idleId);
+      else clearTimeout(idleId);
+    };
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         const video = entry.target as HTMLVideoElement;
@@ -91,7 +94,7 @@ export default function VideoShowcase() {
     reduced.addEventListener("change", sync);
     return () => {
       observer.disconnect();
-      loader.disconnect();
+      cancelIdle();
       document.removeEventListener("visibilitychange", sync);
       reduced.removeEventListener("change", sync);
       videos.forEach((video) => video.pause());

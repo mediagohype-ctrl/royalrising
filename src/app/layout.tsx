@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Royal Rising",
     description: "Architecture · Interior · Construction",
-    images: ["/images/projects/formal-living.webp"],
+    images: ["/images/hd/hm-garden-dusk.jpg"],
   },
 };
 
@@ -53,6 +53,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   preload("/images/logo-mark.webp", { as: "image", fetchPriority: "high" });
   return (
     <html lang="en" className={`${sans.variable} ${display.variable}`}>
+      <head>
+        <link rel="preconnect" href="https://pub-867733225994464abcdc817244b3315e.r2.dev" />
+      </head>
       {/* Browser extensions (e.g. ColorZilla) inject attributes on <body> before hydration */}
       <body suppressHydrationWarning>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
