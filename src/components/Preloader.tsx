@@ -13,7 +13,7 @@ export default function Preloader() {
   useGSAP(
     () => {
       // Skip repeat navigation within this document; reloads replay the intro.
-      if (hasSeenPreloader() || prefersReducedMotion() || window.matchMedia("(max-width: 760px)").matches) {
+      if (hasSeenPreloader() || prefersReducedMotion()) {
         const navLogo = document.querySelector<HTMLElement>(".nav__logo");
         if (navLogo) navLogo.style.opacity = "1";
         markReady();

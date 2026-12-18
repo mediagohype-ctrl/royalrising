@@ -65,22 +65,24 @@ export default function VideoShowcase() {
     const sync = () => videos.forEach((video) => {
       video.controls = reduced.matches;
       if (!visible.has(video) || document.hidden || reduced.matches) video.pause();
-      else void video.play().catch(() => { video.controls = true; });
+      else if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && video.paused) {
+        video.muted = true;
+        void video.play().catch((error: DOMException) => {
+          // Leaving the viewport can interrupt play without a playback failure.
+          if (error.name !== "AbortError") video.controls = true;
+        });
+      }
     });
-    // Begin fetching the films as soon as the browser is idle so they are
-    // buffered by the time the user scrolls to this section.
-    const startLoading = () => {
-      videos.forEach((video) => {
-        if (!video.hasAttribute("src")) { video.preload = "auto"; video.src = video.dataset.src!; }
+    // Fetch playback data shortly before each film enters the viewport.
+    const preloadObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const video = entry.target as HTMLVideoElement;
+        video.preload = "auto";
+        video.load();
+        preloadObserver.unobserve(video);
       });
-    };
-    const idleId = "requestIdleCallback" in window
-      ? (window as any).requestIdleCallback(startLoading, { timeout: 3000 })
-      : setTimeout(startLoading, 1500);
-    const cancelIdle = () => {
-      if ("cancelIdleCallback" in window) (window as any).cancelIdleCallback(idleId);
-      else clearTimeout(idleId);
-    };
+    }, { rootMargin: "400px" });
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         const video = entry.target as HTMLVideoElement;
@@ -89,15 +91,26 @@ export default function VideoShowcase() {
       });
       sync();
     });
-    videos.forEach((video) => observer.observe(video));
+    videos.forEach((video) => {
+      observer.observe(video);
+      preloadObserver.observe(video);
+      video.addEventListener("loadeddata", sync);
+      video.addEventListener("canplay", sync);
+    });
     document.addEventListener("visibilitychange", sync);
+    document.addEventListener("pointerdown", sync);
     reduced.addEventListener("change", sync);
     return () => {
       observer.disconnect();
-      cancelIdle();
+      preloadObserver.disconnect();
       document.removeEventListener("visibilitychange", sync);
+      document.removeEventListener("pointerdown", sync);
       reduced.removeEventListener("change", sync);
-      videos.forEach((video) => video.pause());
+      videos.forEach((video) => {
+        video.removeEventListener("loadeddata", sync);
+        video.removeEventListener("canplay", sync);
+        video.pause();
+      });
     };
   }, []);
 
@@ -105,8 +118,9 @@ export default function VideoShowcase() {
     <h2 id="video-showcase-title" className="video-showcase__title"><span>Spaces in motion.</span></h2>
     <div className="video-showcase__grid">
       {films.map((film, index) => <div className="video-showcase__film" key={film.src}>
-        <video muted loop playsInline preload="none" data-src={film.src}
+        <video muted loop playsInline preload="metadata" src={film.src}
           aria-label={`Royal Rising film ${index + 1}`}
+          onLoadedData={() => setFailed((previous) => previous.filter((item) => item !== index))}
           onError={() => setFailed((previous) => previous.includes(index) ? previous : [...previous, index])}>
           <a href={film.src}>Watch Royal Rising film {index + 1}</a>
         </video>
