@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import Image from "next/image";
 import HeroBannerVideo from "./HeroBannerVideo";
 
 export default function Hero() {
@@ -27,6 +28,14 @@ export default function Hero() {
 
   return <section id="top" ref={root} className="hero" aria-label="Royal Rising architecture and interiors">
     <div className="hero__media">
+      <Image
+        src="/images/tp-front-day.jpg"
+        alt="Curved contemporary buildings overlooking a waterfall, landscaped gardens and fountains"
+        fill
+        sizes="100vw"
+        priority
+        style={{ objectFit: "cover", objectPosition: "center" }}
+      />
       <HeroBannerVideo />
     </div>
     <div className="hero__shade" aria-hidden />

@@ -590,7 +590,7 @@ html.has-cursor [data-cursor] {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: url('/images/hero-video-poster.webp') center/cover no-repeat #1d1a16;
+  /* The hero image beneath stays visible whenever playback is unavailable. */
   pointer-events: none;
 }
 .hero__youtube iframe {

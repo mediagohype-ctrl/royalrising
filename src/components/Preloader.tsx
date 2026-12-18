@@ -12,7 +12,7 @@ export default function Preloader() {
 
   useGSAP(
     () => {
-      // Session storage survives reloads; keep the overlay hidden while checking.
+      // Skip repeat navigation within this document; reloads replay the intro.
       if (hasSeenPreloader() || prefersReducedMotion() || window.matchMedia("(max-width: 760px)").matches) {
         const navLogo = document.querySelector<HTMLElement>(".nav__logo");
         if (navLogo) navLogo.style.opacity = "1";
