@@ -3103,6 +3103,29 @@ body { font-weight: 400; }
   .process__slide, .process__stage, .process__progress i { transition: none; }
 }
 
+/* Keep navigation usable across portrait and landscape tablet widths. */
+@media (min-width: 761px) and (max-width: 1366px) {
+  .nav { grid-template-columns: minmax(0, 1fr) auto auto; gap: 24px; padding: 16px 32px; }
+  .nav__side { display: none; }
+  .nav__logo { justify-self: start; flex-direction: row; gap: 14px; }
+  .nav__logo img { width: 38px; }
+  .nav__logo-title { font-size: 18px; letter-spacing: .2em; }
+  .nav__logo-sub { display: none; }
+  .nav__side--r { display: flex; width: auto; padding: 0; }
+  .nav__side--r > a { display: none; }
+  .nav__side--r .pill { min-height: 44px; padding: 12px 24px; white-space: nowrap; }
+  .nav__burger { display: flex; width: 44px; height: 44px; padding: 8px; }
+  .menu {
+    justify-content: safe center;
+    gap: 16px;
+    padding: calc(var(--nav-height, 84px) + 24px) 32px 32px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .menu > * { flex-shrink: 0; }
+  .menu > a:not(.menu__mail) { font-size: clamp(28px, 4vw, 42px); min-height: 44px; }
+}
+
 /* Tablet footer: a compact studio signature and two-column directory. */
 @media (min-width: 761px) and (max-width: 1024px) {
   .ft {

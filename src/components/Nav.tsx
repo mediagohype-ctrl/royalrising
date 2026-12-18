@@ -16,14 +16,15 @@ export default function Nav({ overBanner = false }: { overBanner?: boolean }) {
   const burger = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (!open || !window.matchMedia("(max-width: 560px)").matches) return;
+    if (!open) return;
     const handleTab = (event: KeyboardEvent) => {
       if (event.key !== "Tab") return;
       const items = [
         header.current?.querySelector<HTMLAnchorElement>(".nav__logo"),
+        header.current?.querySelector<HTMLButtonElement>(".nav__side--r .pill"),
         burger.current,
         ...document.querySelectorAll<HTMLElement>("#menu a, #menu button"),
-      ].filter((item): item is HTMLElement => !!item);
+      ].filter((item): item is HTMLElement => !!item && item.getClientRects().length > 0);
       const first = items[0];
       const last = items[items.length - 1];
       if (event.shiftKey && document.activeElement === first) {
