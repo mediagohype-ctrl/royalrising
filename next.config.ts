@@ -8,9 +8,15 @@ const nextConfig: NextConfig = {
   },
   headers: async () => [
     {
-      source: "/((?!_next|images).*)",
+      source: "/((?!_next|images|videos/).*)",
       headers: [
         { key: "Cache-Control", value: "no-cache, must-revalidate" },
+      ],
+    },
+    {
+      source: "/videos/:path*",
+      headers: [
+        { key: "Cache-Control", value: "public, max-age=86400" },
       ],
     },
   ],

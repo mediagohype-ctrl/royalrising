@@ -3057,6 +3057,100 @@ body { font-weight: 400; }
   .process__slide, .process__stage, .process__progress i { transition: none; }
 }
 
+/* Tablet footer: a compact studio signature and two-column directory. */
+@media (min-width: 761px) and (max-width: 1024px) {
+  .ft {
+    padding: 48px 36px 24px;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+  .ft__grid {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 40px;
+  }
+  .ft__brand {
+    order: -1;
+    align-items: flex-start;
+    text-align: left;
+    gap: 10px;
+  }
+  .ft__brand img { width: 48px; }
+  .ft__brand-name { font-size: 21px; letter-spacing: .18em; }
+  .ft__brand p { max-width: 26ch; font-size: 10px; }
+  .ft__project {
+    align-self: center;
+    padding: 20px 0 20px 28px;
+    border-left: 1px solid var(--line);
+  }
+  .ft h4 {
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    color: var(--accent);
+  }
+  .ft__write {
+    width: 100%;
+    margin-top: 16px;
+    padding-bottom: 16px;
+    font-family: var(--display);
+    font-size: 25px;
+    line-height: 1.25;
+    text-align: left;
+    color: var(--text);
+  }
+  .ft__write i {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    height: 44px;
+    padding: 0;
+  }
+  .ft__links {
+    grid-column: 1 / -1;
+    width: 100%;
+    justify-self: stretch;
+    gap: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .ft__links a, .ft__contact {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .ft__grid--info {
+    margin-top: 28px;
+    margin-bottom: 0;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    row-gap: 24px;
+  }
+  .ft__col--c { justify-self: start; }
+  .ft__col p, .ft__col a { font-size: 14px; overflow-wrap: anywhere; }
+  .ft__col--c a { min-height: 32px; margin-bottom: 16px; }
+  .ft__col--c a:last-child { margin-bottom: 0; }
+  .ft__social { grid-column: 1 / -1; justify-self: start; gap: 12px; }
+  .ft__social a { width: 44px; height: 44px; }
+  .ft__big { margin: 28px 0 20px; font-size: 9.5vw; }
+  .ft__bottom {
+    margin-top: auto;
+    padding-top: 16px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    font-size: 10px;
+    letter-spacing: .03em;
+    line-height: 1.6;
+  }
+  .ft__legal { gap: 16px; }
+}
+
 /* Social icons in the mobile menu and contact drawer (footer uses .ft__social) */
 .social { display: flex; gap: 10px; }
 .social a { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--accent-dark); transition: background .3s, color .3s, border-color .3s; }

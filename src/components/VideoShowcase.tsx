@@ -3,12 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 
-const films = [
-  { src: "https://pub-867733225994464abcdc817244b3315e.r2.dev/ROYAL%20RISING.mp4" },
-  { src: "https://pub-867733225994464abcdc817244b3315e.r2.dev/ROYAL.mp4" },
-  { src: "https://pub-867733225994464abcdc817244b3315e.r2.dev/ROYAL%20(1).mp4" },
-  { src: "https://pub-867733225994464abcdc817244b3315e.r2.dev/ROYAL%20RISING%20(1).mp4" },
-];
+const films = [1, 2, 3, 4].map((number) => ({
+  src: `/videos/showcase/film-${number}.mp4`,
+  poster: `/videos/showcase/film-${number}.jpg`,
+}));
 
 export default function VideoShowcase() {
   const root = useRef<HTMLElement>(null);
@@ -79,10 +77,9 @@ export default function VideoShowcase() {
         if (!entry.isIntersecting) return;
         const video = entry.target as HTMLVideoElement;
         video.preload = "auto";
-        video.load();
         preloadObserver.unobserve(video);
       });
-    }, { rootMargin: "400px" });
+    }, { rootMargin: "1200px" });
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         const video = entry.target as HTMLVideoElement;
@@ -118,7 +115,7 @@ export default function VideoShowcase() {
     <h2 id="video-showcase-title" className="video-showcase__title"><span>Spaces in motion.</span></h2>
     <div className="video-showcase__grid">
       {films.map((film, index) => <div className="video-showcase__film" key={film.src}>
-        <video muted loop playsInline preload="metadata" src={film.src}
+        <video muted loop playsInline preload="metadata" src={film.src} poster={film.poster}
           aria-label={`Royal Rising film ${index + 1}`}
           onLoadedData={() => setFailed((previous) => previous.filter((item) => item !== index))}
           onError={() => setFailed((previous) => previous.includes(index) ? previous : [...previous, index])}>
