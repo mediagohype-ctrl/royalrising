@@ -26,7 +26,7 @@ export default function Split({ id, title, quote, label, sub, text, image, rever
       const copyTarget = id === "approach" ? ".split__copy" : ".split__copy > *";
       // On phones, complete each entrance when its own panel enters view,
       // rather than leaving a wide image mid-reveal until the section reaches the top.
-      motion.add("(max-width: 960px) and (prefers-reduced-motion: no-preference)", () => {
+      motion.add("(max-width: 1024px) and (prefers-reduced-motion: no-preference), (max-width: 1366px) and (orientation: portrait) and (prefers-reduced-motion: no-preference), (max-width: 1366px) and (pointer: coarse) and (prefers-reduced-motion: no-preference)", () => {
         gsap.fromTo(".split__media", { xPercent: reverse ? 100 : -100 }, {
           xPercent: 0,
           duration: 1.1,
@@ -42,7 +42,7 @@ export default function Split({ id, title, quote, label, sub, text, image, rever
           scrollTrigger: { trigger: root.current!.querySelector(".split__text"), start: "top 92%", once: true },
         });
       });
-      motion.add("(min-width: 961px) and (prefers-reduced-motion: no-preference)", () => {
+      motion.add("(min-width: 1367px) and (prefers-reduced-motion: no-preference), (min-width: 1025px) and (max-width: 1366px) and (orientation: landscape) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
       if (id === "story" || id === "approach") {
         const section = root.current!;
         const text = section.querySelector<HTMLElement>(".split__text")!;
