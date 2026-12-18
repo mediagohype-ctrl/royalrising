@@ -589,6 +589,7 @@ html.has-cursor [data-cursor] {
 .hero__youtube {
   position: absolute;
   inset: 0;
+  container-type: size;
   overflow: hidden;
   /* The hero image beneath stays visible whenever playback is unavailable. */
   pointer-events: none;
@@ -602,10 +603,8 @@ html.has-cursor [data-cursor] {
   display: block;
   opacity: 1;
   pointer-events: none;
-  width: max(100vw, 177.7778vh);
-  height: max(100vh, 56.25vw);
-  width: max(100vw, 177.7778svh);
-  height: max(100svh, 56.25vw);
+  width: max(100cqw, 177.7778cqh);
+  height: max(100cqh, 56.25cqw);
   max-width: none;
   border: 0;
 }
@@ -614,13 +613,6 @@ html.has-cursor [data-cursor] {
   .hero__banner-video,
   .hero__youtube {
     top: 0;
-  }
-  .hero__youtube iframe {
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100vw;
-    height: 56.25vw;
   }
 }
 .hero__phone-video { display: none; }
@@ -2539,6 +2531,13 @@ body { font-weight: 400; }
   height: auto;
   min-height: 0;
   aspect-ratio: 16 / 9;
+}
+@media (min-width: 768px) and (max-width: 1366px) {
+  .hero {
+    height: 100vh;
+    height: 100svh;
+    aspect-ratio: auto;
+  }
 }
 .hero .full__fg img.contain, .story-stack .split__img img { object-fit: cover; object-position: center 60%; }
 .hero__name { font-size: clamp(1.8rem, 3.5vw, 3.5rem); }
