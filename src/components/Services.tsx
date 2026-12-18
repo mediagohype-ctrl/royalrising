@@ -16,9 +16,7 @@ export default function Services() {
       motion.add({ phone: "(max-width: 560px)", larger: "(min-width: 561px)", reduced: "(prefers-reduced-motion: reduce)" }, (context) => {
       const phone = !!context.conditions?.phone;
       const reduced = !!context.conditions?.reduced;
-      const pinStart = () => phone
-        ? `top ${getComputedStyle(document.documentElement).getPropertyValue("--nav-height").trim() || "72px"}`
-        : "top top";
+      const pinStart = () => "top top";
       // Title comes from the left, paragraph comes from the right
       const isMobile = window.innerWidth <= 768;
       const xDist = isMobile ? "12vw" : "18vw";
@@ -84,7 +82,7 @@ export default function Services() {
         defaults: { ease: "none" },
         scrollTrigger: {
           trigger: ".svc",
-          // Keep the phone image directly below the fixed navigation.
+          // Fill the viewport even when the mobile navigation hides on scroll.
           start: pinStart,
           end: () => `+=${window.innerHeight * (n + 0.6)}`,
           pin: true,

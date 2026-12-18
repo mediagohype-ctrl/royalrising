@@ -1908,7 +1908,7 @@ html.has-cursor [data-cursor] {
   }
   .svc {
     aspect-ratio: auto;
-    height: calc(100svh - var(--nav-height, 72px));
+    height: 100svh;
     min-height: 0;
     background: var(--bg);
   }
