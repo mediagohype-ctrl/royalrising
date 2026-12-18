@@ -13,7 +13,7 @@ export default function VideoShowcase() {
   const [failed, setFailed] = useState<number[]>([]);
   useGSAP(() => {
     const motion = gsap.matchMedia();
-    motion.add("(min-width: 1025px) and (prefers-reduced-motion: no-preference)", () => {
+    motion.add("(min-width: 1367px) and (prefers-reduced-motion: no-preference), (min-width: 1025px) and (max-width: 1366px) and (orientation: landscape) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
       const section = root.current!;
       const cards = gsap.utils.toArray<HTMLElement>(".video-showcase__film", section);
       gsap.from(".video-showcase__title span", {
@@ -46,7 +46,7 @@ export default function VideoShowcase() {
         })
         .to({}, { duration: 0.4 });
     });
-    motion.add("(max-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+    motion.add("(max-width: 1024px) and (prefers-reduced-motion: no-preference), (max-width: 1366px) and (orientation: portrait) and (prefers-reduced-motion: no-preference), (max-width: 1366px) and (pointer: coarse) and (prefers-reduced-motion: no-preference)", () => {
       gsap.utils.toArray<HTMLElement>(".video-showcase__film", root.current!).forEach((card) => {
         gsap.from(card, {
           y: 48, opacity: 0, duration: 0.9, ease: "power3.out",

@@ -4,6 +4,7 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { featured, featuredMore, img, type Row, type Tile as TileT } from "@/lib/data";
 import { openLightbox } from "@/lib/events";
 import Img from "./ui/Img";
+import { TABLET_MEDIA } from "@/lib/responsive";
 
 const allTiles = [...featured, ...featuredMore].flatMap((r) => r.tiles);
 const allKeys = allTiles.map((t) => t.k);
@@ -15,7 +16,8 @@ function Tile({ t, sizes }: { t: TileT; sizes: string }) {
   useGSAP(
     () => {
       const motion = gsap.matchMedia();
-      motion.add("(prefers-reduced-motion: no-preference)", () => {
+      motion.add({ animate: "(prefers-reduced-motion: no-preference)", tablet: TABLET_MEDIA }, (context) => {
+      if (!context.conditions?.animate || context.conditions?.tablet) return;
       gsap.fromTo(
         ref.current,
         { scale: 0.65, transformOrigin: "center center" },

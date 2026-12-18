@@ -4,6 +4,7 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { img } from "@/lib/data";
 import { openContact } from "@/lib/events";
 import Img from "./ui/Img";
+import { TABLET_MEDIA } from "@/lib/responsive";
 
 const K = "hd-v145-day" as const;
 
@@ -13,7 +14,8 @@ export default function Cta() {
   useGSAP(
     () => {
       const motion = gsap.matchMedia();
-      motion.add("(min-width: 561px) and (prefers-reduced-motion: no-preference)", () => {
+      motion.add({ animate: "(min-width: 561px) and (prefers-reduced-motion: no-preference)", tablet: TABLET_MEDIA }, (context) => {
+        if (!context.conditions?.animate || context.conditions?.tablet) return;
         const section = root.current!;
         const footer = document.querySelector("footer");
         if (!footer) return;
@@ -28,7 +30,8 @@ export default function Cta() {
           invalidateOnRefresh: true,
         });
       });
-      motion.add("(min-width: 561px)", () => {
+      motion.add({ animate: "(min-width: 561px)", tablet: TABLET_MEDIA }, (context) => {
+      if (!context.conditions?.animate || context.conditions?.tablet) return;
       gsap.fromTo(
         ".cta__text",
         { y: 80 },
