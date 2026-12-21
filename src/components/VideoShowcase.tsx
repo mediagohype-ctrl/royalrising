@@ -3,10 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 
-const films = [1, 2, 3, 4].map((number) => ({
-  src: `/videos/showcase/film-${number}.mp4`,
-  poster: `/videos/showcase/film-${number}.jpg`,
-}));
+const films = [
+  { src: "/elegance.mp4" },
+  { src: "/from-foundation.mp4" },
+  { src: "/luxury.mp4" },
+  { src: "/videos/showcase/film-4.mp4", poster: "/videos/showcase/film-4.jpg" },
+];
 
 export default function VideoShowcase() {
   const root = useRef<HTMLElement>(null);
