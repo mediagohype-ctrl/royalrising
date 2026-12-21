@@ -570,7 +570,7 @@ html.has-cursor [data-cursor] {
 .video-showcase__title { position: relative; overflow: hidden; padding-bottom: .12em; }
 .video-showcase__title span { display: inline-block; }
 .video-showcase__film:nth-child(2) { z-index: 2; }
-.video-showcase__film video { display: block; width: 100%; height: auto; border-radius: 0; background: #1d1a16; }
+.video-showcase__film video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 0; background: #1d1a16; }
 .video-showcase__film video:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
 .video-showcase__error { padding-top: 12px; font-size: 14px; line-height: 1.6; }
 .video-showcase__error a { text-decoration: underline; }

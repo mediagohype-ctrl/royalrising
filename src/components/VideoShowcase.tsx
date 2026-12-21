@@ -4,11 +4,43 @@ import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 const films = [
-  { src: "/elegance.mp4" },
-  { src: "/from-foundation.mp4" },
-  { src: "/luxury.mp4" },
-  { src: "/videos/showcase/film-4.mp4", poster: "/videos/showcase/film-4.jpg" },
+  {
+    src: "/videos/showcase/elegance.mp4",
+    mobileSrc: "/videos/showcase/elegance-mobile.mp4",
+    poster: "/videos/showcase/elegance.webp",
+  },
+  {
+    src: "/videos/showcase/from-foundation.mp4",
+    mobileSrc: "/videos/showcase/from-foundation-mobile.mp4",
+    poster: "/videos/showcase/from-foundation.webp",
+  },
+  {
+    src: "/videos/showcase/luxury.mp4",
+    mobileSrc: "/videos/showcase/luxury-mobile.mp4",
+    poster: "/videos/showcase/luxury.webp",
+  },
+  {
+    src: "/videos/showcase/film-4.mp4",
+    mobileSrc: "/videos/showcase/film-4-mobile.mp4",
+    poster: "/videos/showcase/film-4.webp",
+  },
 ];
+
+type NetworkInformation = {
+  saveData?: boolean;
+  effectiveType?: string;
+};
+
+const shouldUseMobileSource = () => {
+  if (window.matchMedia("(max-width: 760px)").matches) return true;
+  const connection = (navigator as Navigator & { connection?: NetworkInformation }).connection;
+  if (connection?.saveData) return true;
+  return (
+    connection?.effectiveType === "slow-2g" ||
+    connection?.effectiveType === "2g" ||
+    connection?.effectiveType === "3g"
+  );
+};
 
 export default function VideoShowcase() {
   const root = useRef<HTMLElement>(null);
@@ -61,11 +93,32 @@ export default function VideoShowcase() {
   useEffect(() => {
     const videos = Array.from(root.current!.querySelectorAll("video"));
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const useMobile = shouldUseMobileSource();
     const visible = new Set<HTMLVideoElement>();
+
+    const attachSource = (video: HTMLVideoElement, preload: "metadata" | "auto") => {
+      const nextSrc = video.dataset.src;
+      if (!nextSrc || video.getAttribute("src") === nextSrc) {
+        if (video.preload !== preload && preload === "auto") video.preload = "auto";
+        return;
+      }
+      video.defaultMuted = true;
+      video.muted = true;
+      video.setAttribute("muted", "");
+      video.preload = preload;
+      video.src = nextSrc;
+      video.load();
+    };
+
     const sync = () => videos.forEach((video) => {
       video.controls = reduced.matches;
-      if (!visible.has(video) || document.hidden || reduced.matches) video.pause();
-      else if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && video.paused) {
+      if (!visible.has(video) || document.hidden || reduced.matches) {
+        video.pause();
+        return;
+      }
+      if (!video.getAttribute("src")) attachSource(video, "auto");
+      if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && video.paused) {
+        video.defaultMuted = true;
         video.muted = true;
         void video.play().catch((error: DOMException) => {
           // Leaving the viewport can interrupt play without a playback failure.
@@ -73,15 +126,17 @@ export default function VideoShowcase() {
         });
       }
     });
-    // Fetch playback data shortly before each film enters the viewport.
+
+    // Load the right variant shortly before each film enters the viewport.
     const preloadObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         const video = entry.target as HTMLVideoElement;
-        video.preload = "auto";
+        attachSource(video, reduced.matches ? "metadata" : "auto");
         preloadObserver.unobserve(video);
       });
-    }, { rootMargin: "1200px" });
+    }, { rootMargin: useMobile ? "600px 0px" : "1200px 0px" });
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         const video = entry.target as HTMLVideoElement;
@@ -90,14 +145,17 @@ export default function VideoShowcase() {
       });
       sync();
     });
-    videos.forEach((video) => {
+
+    videos.forEach((video, index) => {
+      const film = films[index];
+      video.dataset.src = useMobile ? film.mobileSrc : film.src;
       observer.observe(video);
       preloadObserver.observe(video);
       video.addEventListener("loadeddata", sync);
       video.addEventListener("canplay", sync);
     });
     document.addEventListener("visibilitychange", sync);
-    document.addEventListener("pointerdown", sync);
+    document.addEventListener("pointerdown", sync, { passive: true });
     reduced.addEventListener("change", sync);
     return () => {
       observer.disconnect();
@@ -117,7 +175,7 @@ export default function VideoShowcase() {
     <h2 id="video-showcase-title" className="video-showcase__title"><span>Spaces in motion.</span></h2>
     <div className="video-showcase__grid">
       {films.map((film, index) => <div className="video-showcase__film" key={film.src}>
-        <video muted loop playsInline preload="metadata" src={film.src} poster={film.poster}
+        <video muted loop playsInline preload="none" width={540} height={960} poster={film.poster}
           aria-label={`Royal Rising film ${index + 1}`}
           onLoadedData={() => setFailed((previous) => previous.filter((item) => item !== index))}
           onError={() => setFailed((previous) => previous.includes(index) ? previous : [...previous, index])}>
