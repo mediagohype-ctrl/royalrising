@@ -41,9 +41,9 @@ export default function InnerPageMotion({ children }: { children: ReactNode }) {
         gsap.fromTo(frame,
           { clipPath: reverse ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)" },
           {
-            clipPath: "inset(0% 0% 0% 0%)", duration: desktop ? 1.35 : 1,
-            ease: "power3.inOut", clearProps: "clipPath",
-            scrollTrigger: { trigger: frame, start: "top 92%", once: true },
+            clipPath: "inset(0% 0% 0% 0%)", duration: desktop ? 0.6 : 0.45,
+            ease: "power3.out", clearProps: "clipPath",
+            scrollTrigger: { trigger: frame, start: "top 98%", once: true },
           }
         );
         // Keep architectural plans still and fully legible.

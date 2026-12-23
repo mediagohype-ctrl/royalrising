@@ -14,14 +14,14 @@ export default function Gallery({ keys, name, drawings = false }: { keys: ImgKey
     motion.add({ desktop: "(min-width: 961px)", reduced: "(prefers-reduced-motion: reduce)" }, (context) => {
       if (context.conditions?.reduced) return;
       gsap.utils.toArray<HTMLElement>(".gallery__item", root.current!).forEach((item, i) => {
-        const trigger = { trigger: item, start: "top 92%", once: true };
+        const trigger = { trigger: item, start: "top 98%", once: true };
         gsap.fromTo(item, { clipPath: "inset(100% 0% 0% 0%)" }, {
-          clipPath: "inset(0% 0% 0% 0%)", duration: context.conditions?.desktop ? 1.25 : 0.95,
-          delay: (i % 3) * 0.08, ease: "power3.inOut", clearProps: "clipPath", scrollTrigger: trigger,
+          clipPath: "inset(0% 0% 0% 0%)", duration: context.conditions?.desktop ? 0.55 : 0.45,
+          delay: (i % 3) * 0.04, ease: "power3.out", clearProps: "clipPath", scrollTrigger: trigger,
         });
         const photo = item.querySelector("img");
         if (photo && !drawings) {
-          gsap.from(photo, { scale: 1.12, duration: 1.6, delay: (i % 3) * 0.08, ease: "power2.out", clearProps: "transform", scrollTrigger: trigger });
+          gsap.from(photo, { scale: 1.06, duration: 0.7, delay: (i % 3) * 0.04, ease: "power2.out", clearProps: "transform", scrollTrigger: trigger });
         }
       });
     });

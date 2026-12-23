@@ -64,6 +64,27 @@ import photo62 from "../../public/images/projects/study-bedroom.webp";
 import photo63 from "../../public/images/projects/marble-bath.webp";
 import photo64 from "../../public/images/projects/marble-bath-vanity.webp";
 import photo65 from "../../public/images/projects/blush-marble-bedroom.webp";
+import pv0 from "../../public/images/projects/preet-vihar-site/open-living-dining.webp";
+import pv1 from "../../public/images/projects/preet-vihar-site/living-room-statues.webp";
+import pv2 from "../../public/images/projects/preet-vihar-site/living-dining-wide.webp";
+import pv3 from "../../public/images/projects/preet-vihar-site/kitchen-island-dining.webp";
+import pv4 from "../../public/images/projects/preet-vihar-site/wood-kitchen-dining.webp";
+import pv5 from "../../public/images/projects/preet-vihar-site/foyer-jaali-doors.webp";
+import pv6 from "../../public/images/projects/preet-vihar-site/family-lounge-wide.webp";
+import pv7 from "../../public/images/projects/preet-vihar-site/master-bedroom-gold.webp";
+import pv8 from "../../public/images/projects/preet-vihar-site/bedroom-diamond-headboard.webp";
+import pv9 from "../../public/images/projects/preet-vihar-site/bedroom-purple-tufted.webp";
+import pv10 from "../../public/images/projects/preet-vihar-site/bedroom-monochrome.webp";
+import pv11 from "../../public/images/projects/preet-vihar-site/fluted-kitchen.webp";
+import pv12 from "../../public/images/projects/preet-vihar-site/kitchen-bar-closeup.webp";
+import pv13 from "../../public/images/projects/preet-vihar-site/family-lounge-vertical.webp";
+import pv14 from "../../public/images/projects/preet-vihar-site/display-cabinet.webp";
+import pv15 from "../../public/images/projects/preet-vihar-site/mandir-sanctuary.webp";
+import pv16 from "../../public/images/projects/preet-vihar-site/pooja-niche.webp";
+import pv17 from "../../public/images/projects/preet-vihar-site/bedroom-mirror-suite.webp";
+import pv18 from "../../public/images/projects/preet-vihar-site/bedroom-jaali-wall.webp";
+import pv19 from "../../public/images/projects/preet-vihar-site/bedroom-mandala-wall.webp";
+import pv20 from "../../public/images/projects/preet-vihar-site/bathroom-vanity.webp";
 
 // Direct imports keep dimensions and file references checked by Next.js.
 export const projectImages = {
@@ -133,4 +154,25 @@ export const projectImages = {
   "project-marble-bath": photo63,
   "project-marble-bath-vanity": photo64,
   "project-blush-marble-bedroom": photo65,
+  "project-pv-open-living-dining": pv0,
+  "project-pv-living-room-statues": pv1,
+  "project-pv-living-dining-wide": pv2,
+  "project-pv-kitchen-island-dining": pv3,
+  "project-pv-wood-kitchen-dining": pv4,
+  "project-pv-foyer-jaali-doors": pv5,
+  "project-pv-family-lounge-wide": pv6,
+  "project-pv-master-bedroom-gold": pv7,
+  "project-pv-bedroom-diamond-headboard": pv8,
+  "project-pv-bedroom-purple-tufted": pv9,
+  "project-pv-bedroom-monochrome": pv10,
+  "project-pv-fluted-kitchen": pv11,
+  "project-pv-kitchen-bar-closeup": pv12,
+  "project-pv-family-lounge-vertical": pv13,
+  "project-pv-display-cabinet": pv14,
+  "project-pv-mandir-sanctuary": pv15,
+  "project-pv-pooja-niche": pv16,
+  "project-pv-bedroom-mirror-suite": pv17,
+  "project-pv-bedroom-jaali-wall": pv18,
+  "project-pv-bedroom-mandala-wall": pv19,
+  "project-pv-bathroom-vanity": pv20,
 };

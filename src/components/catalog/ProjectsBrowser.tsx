@@ -32,18 +32,18 @@ export default function ProjectsBrowser() {
       if (context.conditions?.reduced) return;
       const desktop = context.conditions?.desktop;
       gsap.utils.toArray<HTMLElement>(".project-card", root.current!).forEach((card, i) => {
-        const trigger = { trigger: card, start: "top 92%", once: true };
-        const delay = first.current ? (i % 2) * 0.12 : i * 0.06;
+        const trigger = { trigger: card, start: "top 98%", once: true };
+        const delay = (i % 2) * 0.05;
         gsap.from(card.querySelectorAll(".project-card__meta, .project-card__title, .project-card__type, .project-card__cta"), {
-          y: desktop ? 26 : 16, opacity: 0, duration: 0.95, stagger: 0.07, delay: delay + 0.2,
+          y: desktop ? 16 : 12, opacity: 0, duration: 0.45, stagger: 0.04, delay: delay + 0.05,
           ease: "power3.out", clearProps: "transform,opacity", scrollTrigger: trigger,
         });
         gsap.fromTo(card.querySelector(".project-card__media"), { clipPath: "inset(100% 0% 0% 0%)" }, {
-          clipPath: "inset(0% 0% 0% 0%)", duration: desktop ? 1.3 : 1, delay,
-          ease: "power3.inOut", clearProps: "clipPath", scrollTrigger: trigger,
+          clipPath: "inset(0% 0% 0% 0%)", duration: desktop ? 0.55 : 0.45, delay,
+          ease: "power3.out", clearProps: "clipPath", scrollTrigger: trigger,
         });
         gsap.from(card.querySelector(".project-card__media img"), {
-          scale: 1.14, duration: 1.7, delay, ease: "power2.out", clearProps: "transform", scrollTrigger: trigger,
+          scale: 1.06, duration: 0.7, delay, ease: "power2.out", clearProps: "transform", scrollTrigger: trigger,
         });
       });
     });
